@@ -69,6 +69,10 @@
   hardware.bluetooth.enable = true;
 
   services.printing.enable = true;
+
+  hardware.sane.enable = true;
+  environment.systemPackages = [ pkgs.kdePackages.skanpage ];
+
   services.avahi = {
     enable = true;
     nssmdns4 = true;
@@ -97,7 +101,9 @@
   users.users.josh = {
     isNormalUser = true;
     extraGroups = [
+      "lp"
       "networkmanager"
+      "scanner"
       "wheel"
     ];
     shell = pkgs.zsh;
