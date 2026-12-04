@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   home.packages = [
@@ -47,8 +47,36 @@
           "Bash(git status:*)"
           "Bash(git diff:*)"
           "Bash(git log:*)"
+          "Bash(git show:*)"
+          "Bash(git branch:*)"
+          "Bash(git worktree list:*)"
+          "Bash(git rev-parse:*)"
         ];
       };
+
+      hooks =
+        let
+          workmux = matcher: command: [
+            (
+              {
+                hooks = [
+                  {
+                    type = "command";
+                    inherit command;
+                  }
+                ];
+              }
+              // lib.optionalAttrs (matcher != null) { inherit matcher; }
+            )
+          ];
+        in
+        {
+          SessionStart = workmux "startup|resume|clear|fork" "workmux register-agent";
+          UserPromptSubmit = workmux null "workmux set-window-status working";
+          PostToolUse = workmux null "workmux set-window-status working";
+          Notification = workmux "permission_prompt|elicitation_dialog" "workmux set-window-status waiting";
+          Stop = workmux null "workmux set-window-status done";
+        };
     };
   };
 }

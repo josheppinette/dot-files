@@ -1,0 +1,38 @@
+  PREFIX = C-b                                    q to close
+
+  PROJECTS (sessions, tms)
+    prefix s        switch project
+    prefix o        open project, a window per worktree
+    prefix q        kill project
+    prefix C        clone a repo from its git remote and open it
+
+  WORKTREES (windows)
+    prefix t        new branch, in its own worktree and window
+    M-1 .. M-9      jump to window N (no prefix)
+                      M is alt, or cmd or option on a Mac
+    prefix w        fuzzy-pick a window in this project
+    prefix n / p    next / previous window
+    prefix Tab      toggle with the last window
+    prefix M        merge into the default branch, then remove the worktree
+    prefix X        remove this worktree, window and branch
+
+  AGENTS (workmux)
+    prefix T        new branch with an agent, first prompt in $EDITOR
+    prefix R        review a pull request (number or URL) with an agent
+    prefix a        dashboard of all agents in all projects
+                      enter/1-9 jump  p peek  d diff  / filter  q quit
+    prefix Space    jump to the agent that last finished or is waiting
+
+  STATUS LINE
+    left            current project
+    middle          windows: index, branch, agent status
+    right           agents in all projects, git, time
+    agent status    🤖 working   💬 waiting for you   ✅ done
+
+  PANES
+    prefix h/j/k/l  move between panes
+    prefix % / "    split right / down
+
+  WINDOW 1 is the main checkout, on the default branch. Every other window
+  is a branch in its own worktree.
+  Everything else: prefix :list-keys

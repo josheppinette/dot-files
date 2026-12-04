@@ -8,7 +8,7 @@
     ./nix.nix
     ./shell.nix
     ./ssh.nix
-    ./tmux.nix
+    ./tmux
   ];
 
   home.stateVersion = "26.05";

@@ -86,6 +86,39 @@ _Machines: MacBook-Pro, t480_
 
 1. Sign in to 1Password, and turn on its SSH agent (skip its SSH config step)
 
+## Terminal
+
+_Machines: MacBook-Pro, t480_
+
+Every [kitty](https://sw.kovidgoyal.net/kitty/) window opens into tmux, which is organized so many streams of work can run at once. Each project is a session, and each branch is a window with its own git worktree. You, a coding agent, or both can work in any window.
+
+```
+kitty
+└─ tmux
+   ├─ home                where kitty starts
+   └─ <project>           a session per repo in ~/Projects
+      ├─ 1                the main checkout, on the default branch
+      ├─ 2 <branch>       a window per branch, in its own git worktree
+      └─ 3 <branch> 🤖    with the status of its agent, when one is running
+```
+
+[tms](https://github.com/jrmoulton/tmux-sessionizer) opens projects, and [workmux](https://github.com/raine/workmux) creates a worktree and window for each branch. Branches merge back into window 1, so keep it clean.
+
+**Working on a branch**
+
+1. Open a project with `prefix o`, or switch to one with `prefix s`.
+2. Start a branch with `prefix t`. To hand it to an agent, use `prefix T` instead and write its first prompt.
+3. Move between branches with `Alt+1` through `Alt+9`, or `Cmd+1` through `Cmd+9` on a Mac. When an agent finishes or needs you, `prefix Space` jumps to it.
+4. Merge into the default branch with `prefix M`. If you open a pull request instead, remove the worktree with `prefix X` once it's merged.
+
+**Status line**
+
+The status line shows the current project on the left and its branches in the middle. Each branch shows the status of its agent: 🤖 working, 💬 waiting for you, or ✅ done. The right side counts agents across all projects.
+
+**Shortcuts**
+
+The prefix is `C-b`. Press `prefix ?` to see every shortcut.
+
 ## VPN
 
 _Machines: t480, homelab_
