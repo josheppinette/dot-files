@@ -28,4 +28,9 @@
       user.name = "Joshua Taylor Eppinette";
     };
   };
+
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "ssh";
+  };
 }
