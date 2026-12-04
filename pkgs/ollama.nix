@@ -2,10 +2,10 @@
 { fetchzip, runCommand }:
 
 let
-  version = "0.40.16";
+  version = "0.40.21";
   release = fetchzip {
     url = "https://github.com/ollama/ollama/releases/download/v${version}/ollama-darwin.tgz";
-    hash = "sha256-2NvQPh0B48dgDazKUgmb20YG8LmVuOoH0G6SzLIN3pY=";
+    hash = "sha256-eln45OmlGbPsMJUJEaQtM2M7+vWJ7h7sUQVAbira9gw=";
     stripRoot = false;
   };
 in
