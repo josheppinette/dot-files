@@ -1,12 +1,23 @@
 { lib, pkgs, ... }:
 
+let
+  tuicr = pkgs.llm-agents.tuicr;
+in
 {
   home.packages = [
     pkgs.files-to-prompt
     pkgs.llm-agents.ccusage
     pkgs.llm-agents.pi
     pkgs.ollama
+    tuicr
   ];
+
+  home.file.".config/tuicr/config.toml".text = ''
+    theme = "catppuccin-mocha"
+    no_update_check = true
+  '';
+
+  home.file.".claude/skills/tuicr".source = "${tuicr.src}/skills/tuicr";
 
   home.file.".claude/status.sh" = {
     executable = true;
@@ -52,6 +63,8 @@
           "Bash(git branch:*)"
           "Bash(git worktree list:*)"
           "Bash(git rev-parse:*)"
+          "Bash(tuicr review:*)"
+          "Bash(gh pr diff:*)"
         ];
       };
 

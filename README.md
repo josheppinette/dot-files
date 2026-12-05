@@ -102,7 +102,7 @@ kitty
       └─ 3 <branch> 🤖    with the status of its agent, when one is running
 ```
 
-[workmux](https://github.com/raine/workmux) creates a worktree and window for each branch; `wm` is an alias for it.
+[workmux](https://github.com/raine/workmux) creates a worktree and window for each branch; `wm` is an alias for it. [tuicr](https://github.com/agavra/tuicr) reviews changes like a pull request.
 
 **Working on a branch**
 
@@ -135,7 +135,15 @@ wm remove                             # remove this worktree, window and branch
 
 # Agents
 wm add --background --layout agent --prompt "<prompt>" <branch>  # hand a task to an agent in the background
+
+# Reviews
+tuicr                                 # review changes, commits or a pull request; ? for shortcuts
+                                      #   --working-tree       uncommitted changes
+                                      #   --revisions <range>  commits, e.g. main..HEAD
+                                      #   pr [<pr>]            a pull request, by default this branch's
 ```
+
+With tuicr open, you can tell Claude to `review the changes in tuicr` or `improve my review in tuicr`.
 
 ## VPN
 
