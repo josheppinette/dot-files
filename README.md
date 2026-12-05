@@ -132,9 +132,11 @@ wm add <branch>                       # new branch, worktree and window
                                       #   --pr <pr>       check out a pull request
 wm rebase                             # rebase this branch onto the default branch
 wm remove                             # remove this worktree, window and branch
+wm merge                              # rebase this branch into the default branch, then remove it
 
 # Agents
-wm add --background --layout agent --prompt "<prompt>" <branch>  # hand a task to an agent in the background
+wm add --background --layout agent --prompt "<prompt>" <branch>     # hand a task to an agent in the background, on <branch>
+wm add --background --layout agent --prompt "<prompt>" --auto-name  # the same, naming the branch from the prompt
 ```
 
 ## VPN
