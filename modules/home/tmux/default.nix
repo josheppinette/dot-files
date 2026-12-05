@@ -161,6 +161,10 @@ in
       set -g renumber-windows on
       set -g automatic-rename-format "#{b:pane_current_path}"
 
+      # catppuccin's centred prompts put typed input in the wrong place.
+      set -gF message-style "fg=#{@thm_teal},bg=#{@thm_surface_0}"
+      set -gF message-command-style "fg=#{@thm_teal},bg=#{@thm_surface_0}"
+
       set -g status-right-length 200
       set -g status-left-length 200
 
