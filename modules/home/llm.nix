@@ -3,6 +3,7 @@
 {
   home.packages = [
     pkgs.files-to-prompt
+    pkgs.llm-agents.ccusage
     pkgs.llm-agents.pi
     pkgs.ollama
   ];
