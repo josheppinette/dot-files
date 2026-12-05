@@ -86,7 +86,7 @@ _Machines: MacBook-Pro, t480_
 
 1. Sign in to 1Password, and turn on its SSH agent (skip its SSH config step)
 
-## Terminal
+## Coding
 
 _Machines: MacBook-Pro, t480_
 
