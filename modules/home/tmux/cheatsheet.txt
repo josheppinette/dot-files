@@ -1,38 +1,28 @@
   PREFIX = C-b                                    q to close
 
-  PROJECTS (sessions, tms)
-    prefix s        switch project
-    prefix o        open project, a window per worktree
-    prefix q        kill project
-    prefix C        clone a repo from its git remote and open it
+  PROJECTS (sessions)
+    prefix s        go to a project, opening it if needed
+    prefix o        overview of every project and window
 
-  WORKTREES (windows)
-    prefix t        new branch, in its own worktree and window
+  BRANCHES (windows)
     M-1 .. M-9      jump to window N (no prefix)
-                      M is alt, or cmd or option on a Mac
-    prefix w        fuzzy-pick a window in this project
+    prefix w        go to a branch, opening it if needed
     prefix n / p    next / previous window
-    prefix Tab      toggle with the last window
-    prefix M        merge into the default branch, then remove the worktree
-    prefix X        remove this worktree, window and branch
+    prefix b        last window
 
-  AGENTS (workmux)
-    prefix T        new branch with an agent, first prompt in $EDITOR
-    prefix R        review a pull request (number or URL) with an agent
-    prefix a        dashboard of all agents in all projects
-                      enter/1-9 jump  p peek  d diff  / filter  q quit
-    prefix Space    jump to the agent that last finished or is waiting
-
-  STATUS LINE
-    left            current project
-    middle          windows: index, branch, agent status
-    right           agents in all projects, git, time
-    agent status    🤖 working   💬 waiting for you   ✅ done
+  AGENTS
+    prefix a        overview of every agent and its status
 
   PANES
-    prefix h/j/k/l  move between panes
     prefix % / "    split right / down
+    prefix h/j/k/l  move between panes
+    prefix M-arrows resize pane
+    prefix z        zoom pane in and out
+    prefix x        kill pane
 
-  WINDOW 1 is the main checkout, on the default branch. Every other window
-  is a branch in its own worktree.
-  Everything else: prefix :list-keys
+  COPY (vi keys)
+    prefix [        enter copy mode, scroll with j/k or C-u/C-d
+                      / search  Space select  y copy  q quit
+                      o open the selection (file or URL)
+                      C-o open the selection in $EDITOR
+    prefix ]        paste

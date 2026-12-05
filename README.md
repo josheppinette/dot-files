@@ -90,7 +90,7 @@ _Machines: MacBook-Pro, t480_
 
 _Machines: MacBook-Pro, t480_
 
-Every [kitty](https://sw.kovidgoyal.net/kitty/) window opens into tmux, which is organized so many streams of work can run at once. Each project is a session, and each branch is a window with its own git worktree. You, a coding agent, or both can work in any window.
+Every [kitty](https://sw.kovidgoyal.net/kitty/) window opens into tmux. Each project is a session, and each branch is a window with its own git worktree, where you, an agent, or both can work.
 
 ```
 kitty
@@ -102,14 +102,13 @@ kitty
       └─ 3 <branch> 🤖    with the status of its agent, when one is running
 ```
 
-[tms](https://github.com/jrmoulton/tmux-sessionizer) opens projects, and [workmux](https://github.com/raine/workmux) creates a worktree and window for each branch. Branches merge back into window 1, so keep it clean.
+[workmux](https://github.com/raine/workmux) creates a worktree and window for each branch; `wm` is an alias for it.
 
 **Working on a branch**
 
-1. Open a project with `prefix o`, or switch to one with `prefix s`.
-2. Start a branch with `prefix t`. To hand it to an agent, use `prefix T` instead and write its first prompt.
-3. Move between branches with `Alt+1` through `Alt+9`, or `Cmd+1` through `Cmd+9` on a Mac. When an agent finishes or needs you, `prefix Space` jumps to it.
-4. Merge into the default branch with `prefix M`. If you open a pull request instead, remove the worktree with `prefix X` once it's merged.
+1. Go to a project with `prefix s`, which opens it if needed.
+2. Start a branch with `wm add <branch>`, or switch to one with `prefix w`.
+3. Once it's merged, remove the branch with `wm remove`.
 
 **Status line**
 
@@ -117,7 +116,26 @@ The status line shows the current project on the left and its branches in the mi
 
 **Shortcuts**
 
-The prefix is `C-b`. Press `prefix ?` to see every shortcut.
+The prefix is `C-b`. Press `prefix ?` to see the shortcuts.
+
+**Commands**
+
+```sh
+# Projects (sessions)
+tmux kill-session                     # close this project
+git clone <remote> ~/Projects/<name>  # add a project, then open it with prefix s
+
+# Branches (windows/worktrees)
+wm add <branch>                       # new branch, worktree and window
+                                      #   --with-changes  move your uncommitted changes into it
+                                      #   --fork          copy this agent's conversation into it, for claude -c
+                                      #   --pr <pr>       check out a pull request
+wm rebase                             # rebase this branch onto the default branch
+wm remove                             # remove this worktree, window and branch
+
+# Agents
+wm add --background --layout agent --prompt "<prompt>" <branch>  # hand a task to an agent in the background
+```
 
 ## VPN
 

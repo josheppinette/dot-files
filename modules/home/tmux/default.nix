@@ -7,7 +7,6 @@
 
 let
   tmux = config.programs.tmux.package;
-  tms = pkgs.tmux-sessionizer;
   workmux = pkgs.llm-agents.workmux;
 
   icons = {
@@ -39,13 +38,29 @@ let
     source -F "${pkgs.tmuxPlugins.catppuccin}/share/tmux-plugins/catppuccin/utils/status_module.conf"
   '';
 
-  # reviewPrompt must avoid quotes, % and #, which break its tmux binding.
-  reviewPrompt = lib.concatStringsSep " " [
-    "Review this pull request."
-    "Read its description and comments with gh pr view --comments, then compare the branch against its base."
-    "Report bugs, risky changes and missing tests, with file and line references."
-    "Do not push, comment on GitHub or change any files."
-  ];
+  sessionizer = pkgs.writeShellApplication {
+    name = "sessionizer";
+    runtimeInputs = [
+      tmux
+      pkgs.fzf
+      pkgs.findutils
+      pkgs.coreutils
+    ];
+    text = builtins.readFile ./sessionizer.sh;
+  };
+
+  worktreeizer = pkgs.writeShellApplication {
+    name = "worktreeizer";
+    runtimeInputs = [
+      tmux
+      workmux
+      pkgs.git
+      pkgs.fzf
+      pkgs.gnused
+    ];
+    text = builtins.readFile ./worktreeizer.sh;
+  };
+
   # maxName caps branch names in the status line so several windows fit.
   maxName = 20;
   windowText = " #{=/${toString maxName}/…:window_name}#{?@workmux_status, #{@workmux_status},}";
@@ -53,16 +68,11 @@ in
 {
   home.packages = [
     pkgs.gitmux
-    tms
     workmux
     (if pkgs.stdenv.isDarwin then pkgs.reattach-to-user-namespace else pkgs.xclip)
   ];
 
-  home.file.".config/tms/config.toml".text = ''
-    [[search_dirs]]
-    path = "~/Projects"
-    depth = 1
-  '';
+  programs.zsh.shellAliases.wm = "workmux";
 
   home.file.".config/tmux/cheatsheet.txt".source = ./cheatsheet.txt;
 
@@ -90,8 +100,7 @@ in
         panes:
           - command: <agent>
             focus: true
-          - split: vertical
-            percentage: 25
+          - split: horizontal
 
     post_create:
       - if [ -f .envrc ]; then direnv allow; fi
@@ -143,8 +152,6 @@ in
       tmuxPlugins.yank
       tmuxPlugins.sensible
       tmuxPlugins.open
-      tmuxPlugins.resurrect
-      tmuxPlugins.continuum
       {
         plugin = tmuxPlugins.catppuccin;
         # extraConfig sets window text here because catppuccin reads it on load.
@@ -183,38 +190,22 @@ in
 
       set -gu default-command
 
-      bind s display-popup -E "tms switch"
-      # tms windows lack workmux tags, but merge and remove find them by name.
-      bind o display-popup -E "tms"
-      bind q run-shell "tms kill"
-      bind C command-prompt -p "clone (git remote):" "display-popup -EE 'tms clone-repo %1'"
-
-      bind w display-popup -E "tms windows"
-      bind n next-window
-      bind p previous-window
-      bind Tab last-window
+      bind s display-popup -E "${sessionizer}/bin/sessionizer"
+      bind w display-popup -E -d "#{pane_current_path}" "${worktreeizer}/bin/worktreeizer"
+      bind o choose-tree -Zw
       ${lib.concatMapStrings (i: ''
         bind -n M-${toString i} select-window -t :=${toString i}
       '') (lib.range 1 9)}
-
-      # -EE keeps a popup open when its command fails.
-      bind t command-prompt -p "new branch:" "display-popup -EE -d '#{pane_current_path}' 'workmux add %1'"
-      bind T command-prompt -p "new branch with agent:" "display-popup -EE -w 80% -h 80% -d '#{pane_current_path}' 'workmux add -l agent -e %1'"
-      bind R command-prompt -p "review PR (number or URL):" "display-popup -EE -w 80% -h 80% -d '#{pane_current_path}' 'workmux add -l agent --pr %1 -p \"${reviewPrompt}\"'"
-      bind a display-popup -E -w 90% -h 90% "workmux dashboard"
-      bind Space run-shell -b "workmux last-done"
-      bind M confirm-before -p "merge #W into main? (y/n)" "display-popup -EE -d '#{pane_current_path}' 'workmux merge'"
-      bind X confirm-before -p "remove worktree #W? (y/n)" "display-popup -EE -d '#{pane_current_path}' 'workmux remove'"
-
-      bind ? display-popup -E -w 70 -h 40 "less ~/.config/tmux/cheatsheet.txt"
+      bind a choose-tree -Zw -f "#{@workmux_status}" -F "#{?window_format,#{window_name} #{@workmux_status},}"
 
       bind % split-window -h -c "#{pane_current_path}"
       bind '"' split-window -v -c "#{pane_current_path}"
-
       bind h select-pane -L
       bind j select-pane -D
       bind k select-pane -U
       bind l select-pane -R
+
+      bind ? display-popup -E -w 70 -h 40 "less ~/.config/tmux/cheatsheet.txt"
     '';
   };
 }
