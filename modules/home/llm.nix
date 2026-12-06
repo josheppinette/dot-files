@@ -15,6 +15,25 @@ in
   home.file.".config/tuicr/config.toml".text = ''
     theme = "catppuccin-mocha"
     no_update_check = true
+    comment_vim = true
+    scroll_offset = 5
+    ignore_whitespace = "auto"
+    diff_view = "side-by-side"
+    show_pr_checks = true
+    compact_folders = true
+    diff_watch_interval_ms = 1000
+    single_file_view = true
+
+    comment_types = [
+      { id = "none" }, # "none" first makes untyped comments the default
+      { id = "question", definition = "wants an explanation; answer before changing code", color = "#89b4fa" },
+      { id = "issue", definition = "problems to fix", color = "#f38ba8" },
+      { id = "praise", definition = "positive feedback", color = "#a6e3a1" },
+      { id = "nit", definition = "small optional tweaks", color = "#9399b2" },
+    ]
+
+    [forge]
+    comment_type_prefix = false
   '';
 
   home.file.".claude/skills/tuicr".source = "${tuicr.src}/skills/tuicr";
