@@ -8,7 +8,11 @@
       enableZshIntegration = true;
     };
     keybindings = {
-      "cmd+t" = "discard_event";
+      # Unbind kitty's default tab/window keys so they reach the program.
+      "cmd+t" = "";
+      "kitty_mod+t" = "";
+      "kitty_mod+enter" = "";
+      "cmd+enter" = "";
     }
     # cmd+1..9 send alt+1..9, since Command never reaches tmux.
     // lib.optionalAttrs pkgs.stdenv.isDarwin (
