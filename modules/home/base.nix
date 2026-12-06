@@ -1,6 +1,6 @@
 {
   imports = [
-    ./llm.nix
+    ./llm
     ./backup.nix
     ./dev.nix
     ./git.nix

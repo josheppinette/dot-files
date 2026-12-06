@@ -2,6 +2,11 @@
 
 let
   tuicr = pkgs.llm-agents.tuicr;
+
+  context = ./AGENTS.md;
+  skills = {
+    tuicr = "${tuicr.src}/skills/tuicr";
+  };
 in
 {
   home.packages = [
@@ -36,7 +41,10 @@ in
     comment_type_prefix = false
   '';
 
-  home.file.".claude/skills/tuicr".source = "${tuicr.src}/skills/tuicr";
+  home.file.".pi/agent/AGENTS.md".source = context;
+  home.file.".agents/skills".source = pkgs.linkFarm "agent-skills" skills;
+  # claude-code's `skills` option reads fetched paths at evaluation, breaking `nix flake check --no-build`.
+  home.file.".claude/skills/tuicr".source = skills.tuicr;
 
   home.file.".claude/status.sh" = {
     executable = true;
@@ -57,6 +65,7 @@ in
   programs.claude-code = {
     enable = true;
     package = pkgs.llm-agents.claude-code;
+    inherit context;
 
     settings = {
       model = "opus";
@@ -73,6 +82,11 @@ in
         "rust-analyzer-lsp@claude-plugins-official" = true;
       };
       autoMemoryEnabled = false;
+      # Empty strings suppress the Co-Authored-By and "Generated with" lines.
+      attribution = {
+        commit = "";
+        pr = "";
+      };
       permissions = {
         allow = [
           "Bash(git status:*)"

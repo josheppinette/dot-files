@@ -150,6 +150,10 @@ git solve                             # solve conflicts by syntax with mergiraf,
 
 With tuicr open, you can tell Claude to `review the changes in tuicr` or `improve my review in tuicr`.
 
+**Agents**
+
+Claude Code and [pi](https://github.com/earendil-works/pi) share one set of [global instructions](modules/home/llm/AGENTS.md) and one set of skills.
+
 ## VPN
 
 _Machines: t480, homelab_
@@ -371,7 +375,7 @@ Pulls security fixes and package updates within the current release.
 ```sh
 $ nix flake update
 $ ./sync.sh
-$ git commit -am "update flake" && git push
+$ git commit -am "flake: update inputs" && git push
 ```
 
 Then run `git pull && ./sync.sh` on the other machines.
