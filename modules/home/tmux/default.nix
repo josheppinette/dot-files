@@ -143,7 +143,8 @@ in
   programs.tmux = {
     enable = true;
     keyMode = "vi";
-    terminal = "screen-256color";
+    # tmux-256color keeps italics, which screen-256color shows as reverse video.
+    terminal = "tmux-256color";
     shell = "${pkgs.zsh}/bin/zsh";
     baseIndex = 1;
     # focusEvents lets workmux clear an agent's status when you focus it.
