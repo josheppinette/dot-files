@@ -97,7 +97,6 @@ end, { desc = "Re-enable autoformat-on-save" })
 
 -- Colorscheme
 vim.cmd.colorscheme("catppuccin-mocha")
-vim.cmd.hi("Comment gui=none")
 
 -- Git signs in the gutter
 require("gitsigns").setup({
