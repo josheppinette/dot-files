@@ -90,7 +90,7 @@ _Machines: MacBook-Pro, t480_
 
 _Machines: MacBook-Pro, t480_
 
-Every [kitty](https://sw.kovidgoyal.net/kitty/) window opens into tmux. Each project is a session, and each branch is a window with its own git worktree, where you, an agent, or both can work.
+Every [kitty](https://sw.kovidgoyal.net/kitty/) window opens into [tmux](https://github.com/tmux/tmux/wiki). Each project is a session, and each branch is a window with its own [git worktree](https://git-scm.com/docs/git-worktree), where you, an agent, or both can work.
 
 ```
 kitty
@@ -102,7 +102,7 @@ kitty
       └─ 3 <branch> 🤖    with the status of its agent, when one is running
 ```
 
-[workmux](https://github.com/raine/workmux) creates a worktree and window for each branch; `wm` is an alias for it. [tuicr](https://github.com/agavra/tuicr) reviews changes like a pull request.
+[workmux](https://github.com/raine/workmux) (alias: `wm`) creates a worktree and window for each branch. [tuicr](https://github.com/agavra/tuicr) reviews changes like a pull request, and [git-absorb](https://github.com/tummychow/git-absorb) folds fixes from a review into the commits they belong to. [mergiraf](https://mergiraf.org) solves conflicts by syntax when you run `git solve`.
 
 **Working on a branch**
 
@@ -141,6 +141,11 @@ tuicr                                 # review changes, commits or a pull reques
                                       #   --working-tree       uncommitted changes
                                       #   --revisions <range>  commits, e.g. main..HEAD
                                       #   pr [<pr>]            a pull request, by default this branch's
+git absorb                            # turn staged fixes into fixup commits on this branch's commits
+                                      #   --dry-run        show where each hunk would go
+                                      #   --and-rebase     squash the fixups in right away
+                                      #   --base <commit>  only fix up commits after this one
+git solve                             # solve conflicts by syntax with mergiraf, then check and git add
 ```
 
 With tuicr open, you can tell Claude to `review the changes in tuicr` or `improve my review in tuicr`.
