@@ -102,7 +102,7 @@ in
   home.file.".pi/agent/extensions/workmux-status.ts".source =
     "${workmux.src}/resources/pi/extensions/workmux-status.ts";
 
-  # workmuxSetup declines workmux's offer to install hooks Nix already manages.
+  # workmuxSetup declines workmux's offer to install hooks and skills Nix already manages.
   home.activation.workmuxSetup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     state="${config.xdg.stateHome}/workmux/setup.json"
     if [ ! -e "$state" ]; then

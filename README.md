@@ -150,6 +150,8 @@ git solve                             # solve conflicts by syntax with mergiraf,
 
 With tuicr open, you can tell Claude to `review the changes in tuicr` or `improve my review in tuicr`.
 
+You can also tell Claude to `start an agent on <task> with workmux` or `check on my workmux agents`.
+
 **Agents**
 
 Claude Code and [pi](https://github.com/earendil-works/pi) share one set of [global instructions](modules/home/llm/AGENTS.md) and one set of skills.

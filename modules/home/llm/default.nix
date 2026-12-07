@@ -2,10 +2,12 @@
 
 let
   tuicr = pkgs.llm-agents.tuicr;
+  workmux = pkgs.llm-agents.workmux;
 
   context = ./AGENTS.md;
   skills = {
     tuicr = "${tuicr.src}/skills/tuicr";
+    workmux = "${workmux.src}/skills/workmux";
   };
 in
 {
@@ -45,6 +47,7 @@ in
   home.file.".agents/skills".source = pkgs.linkFarm "agent-skills" skills;
   # claude-code's `skills` option reads fetched paths at evaluation, breaking `nix flake check --no-build`.
   home.file.".claude/skills/tuicr".source = skills.tuicr;
+  home.file.".claude/skills/workmux".source = skills.workmux;
 
   home.file.".claude/status.sh" = {
     executable = true;
@@ -97,6 +100,9 @@ in
           "Bash(git worktree list:*)"
           "Bash(git rev-parse:*)"
           "Bash(tuicr review:*)"
+          "Bash(workmux status:*)"
+          "Bash(workmux capture:*)"
+          "Bash(workmux list:*)"
           "Bash(gh pr diff:*)"
         ];
       };
