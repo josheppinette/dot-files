@@ -134,7 +134,7 @@ wm rebase                             # rebase this branch onto the default bran
 wm remove                             # remove this worktree, window and branch
 
 # Agents
-wm add --background --layout agent --prompt "<prompt>" <branch>  # hand a task to an agent in the background
+wm add --background --prompt "<prompt>" <branch>  # hand a task to an agent in the background
 
 # Reviews
 tuicr                                 # review changes, commits or a pull request; ? for shortcuts

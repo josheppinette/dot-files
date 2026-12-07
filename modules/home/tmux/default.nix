@@ -93,14 +93,7 @@ in
       waiting: "${icons.waiting}"
       done: "${icons.done}"
 
-    panes:
-      - focus: true
-    layouts:
-      agent:
-        panes:
-          - command: <agent>
-            focus: true
-          - split: horizontal
+    agent: claude
 
     post_create:
       - if [ -f .envrc ]; then direnv allow; fi
