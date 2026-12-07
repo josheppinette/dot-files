@@ -40,6 +40,8 @@ in
     pkgs.pkg-config
   ];
 
+  programs.awscli.enable = true;
+
   editorconfig.enable = true;
   editorconfig.settings = {
     "*" = {
