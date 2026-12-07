@@ -89,16 +89,18 @@ record what changed, so never describe an edit in a comment or leave one where c
     // Bad:  Added retries to fix flaky uploads
     // Good: upload retries three times, because the storage API drops connections under load.
 
-**Make each commit one scoped change.** A small commit with a clear scope is easy to review, find
-and revert. Use scoped commits, unless the project documents a different format:
+**Make each commit one complete change.** A commit should fix one bug, add one
+feature or refactor one system, and do so completely, rather than spreading the change across
+commits. It leaves the project working and adds no dead code. Use scoped commits, unless the project documents a different format:
 
 ```
 <scope>: <lowercase imperative description>
 
-<why the change was made>
+[why the change was made]
 ```
 
-The scope is the module or path the change touches, never a change type like `fix` or a ticket
+Most commits need no body. Add one only when the reason isn't obvious from the description, and
+keep it to a sentence or two. The scope is the module or path the change touches, never a change type like `fix` or a ticket
 number. Reuse scopes from `git log`. Don't add `Co-Authored-By` or "Generated with" lines.
 
 ## References
@@ -106,6 +108,7 @@ number. Reuse scopes from `git log`. Don't add `Co-Authored-By` or "Generated wi
 - Mike Acton, [Data-Oriented Design and C++](https://www.youtube.com/watch?v=rX0ItVEVjHc)
 - Forrest Chang, [Karpathy-Inspired Claude Code Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
 - G. K. Chesterton, [Chesterton's Fence](https://fs.blog/chestertons-fence/)
+- Drew DeVault, [Every Commit Should Be a Perfect, Atomic Unit of Change](https://gist.github.com/tarrsalah/4e8936652fa6dfc13c71e866f6f3f768)
 - Sumner Evans, [Scoped Commits](https://scopedcommits.com)
 - Go, [Go Doc Comments](https://go.dev/doc/comment)
 - Carson Gross, [The Grug Brained Developer](https://grugbrain.dev/)
