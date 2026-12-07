@@ -1,7 +1,7 @@
   PREFIX = C-b                                    q to close
 
   PROJECTS (sessions)
-    prefix s        go to a project, opening it if needed
+    prefix s        go to home or a project, opening it if needed
     prefix o        overview of every project and window
 
   BRANCHES (windows)
