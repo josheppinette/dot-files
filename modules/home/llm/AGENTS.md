@@ -101,7 +101,7 @@ commits. It leaves the project working and adds no dead code. Use scoped commits
 
 Most commits need no body. Add one only when the reason isn't obvious from the description, and
 keep it to a sentence or two. The scope is the module or path the change touches, never a change type like `fix` or a ticket
-number. Reuse scopes from `git log`. Don't add `Co-Authored-By` or "Generated with" lines.
+number. Reuse scopes from `git log`.
 
 ## References
 
