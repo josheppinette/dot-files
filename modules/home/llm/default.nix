@@ -4,7 +4,6 @@ let
   tuicr = pkgs.llm-agents.tuicr;
   workmux = pkgs.llm-agents.workmux;
 
-  context = ./AGENTS.md;
   skills = {
     tuicr = "${tuicr.src}/skills/tuicr";
     workmux = "${workmux.src}/skills/workmux";
@@ -43,7 +42,6 @@ in
     comment_type_prefix = false
   '';
 
-  home.file.".pi/agent/AGENTS.md".source = context;
   home.file.".agents/skills".source = pkgs.linkFarm "agent-skills" skills;
   # claude-code's `skills` option reads fetched paths at evaluation, breaking `nix flake check --no-build`.
   home.file.".claude/skills/tuicr".source = skills.tuicr;
@@ -68,7 +66,6 @@ in
   programs.claude-code = {
     enable = true;
     package = pkgs.llm-agents.claude-code;
-    inherit context;
 
     settings = {
       model = "opus";
