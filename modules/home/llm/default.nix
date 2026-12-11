@@ -91,6 +91,13 @@ in
         pr = "";
       };
       permissions = {
+        # Any AWS command can reach a profile that changes production, so each one needs approval.
+        ask = [ "Bash(aws *)" ];
+        # The AWS config names every profile, and the SSO token grants every assigned role.
+        deny = [
+          "Read(~/.aws/**)"
+          "Edit(~/.aws/**)"
+        ];
         allow = [
           "Bash(git status:*)"
           "Bash(git diff:*)"
