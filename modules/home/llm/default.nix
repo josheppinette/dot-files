@@ -90,10 +90,25 @@ in
       permissions = {
         # Any AWS command can reach a profile that changes production, so each one needs approval.
         ask = [ "Bash(aws *)" ];
-        # The AWS config names every profile, and the SSO token grants every assigned role.
         deny = [
+          # The AWS config names every profile, and the SSO token grants every assigned role.
           "Read(~/.aws/**)"
           "Edit(~/.aws/**)"
+          # The environment contains secrets that we want to protect. However, there
+          # are ways around this. The only true protection is to use a sandbox.
+          "Read(**/.env)"
+          "Edit(**/.env)"
+          "Read(**/.env.*)"
+          "Edit(**/.env.*)"
+          "Bash(cat *.env*)"
+          "Bash(head *.env*)"
+          "Bash(tail *.env*)"
+          "Bash(less *.env*)"
+          "Bash(env)"
+          "Bash(printenv)"
+          "Bash(printenv *)"
+          "Bash(export -p)"
+          "Bash(set)"
         ];
         allow = [
           "Bash(git status:*)"
