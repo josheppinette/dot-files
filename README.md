@@ -154,7 +154,7 @@ You can also tell Claude to `start an agent on <task> with workmux` or `check on
 
 **Agents**
 
-Claude Code and [pi](https://github.com/earendil-works/pi) share one set of [global instructions](modules/home/llm/AGENTS.md) and one set of skills.
+Claude Code and [pi](https://github.com/earendil-works/pi) share one set of skills.
 
 ## VPN
 
@@ -234,11 +234,6 @@ $ borgmatic extract --archive latest --destination ~/restore # restore files
 _Machines: all_
 
 [Ollama](https://ollama.com) runs models on `homelab` and `MacBook-Pro`. `t480` uses `homelab`'s over the VPN, so the commands are the same everywhere.
-
-| Model                    | Use                                                     |
-| ------------------------ | ------------------------------------------------------- |
-| `qwen3.6:35b-a3b-coding` | Coding with pi, and anything that needs care            |
-| `qwen3.5:9b`             | Quick questions, when the coding model is slow to start |
 
 On macOS, prefer MLX models, like the `-nvfp4` tags, which run much faster.
 
