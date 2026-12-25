@@ -21,7 +21,6 @@ in
   home.file.".config/tuicr/config.toml".text = ''
     theme = "catppuccin-mocha"
     no_update_check = true
-    comment_vim = true
     scroll_offset = 5
     ignore_whitespace = "auto"
     diff_view = "side-by-side"
@@ -29,6 +28,7 @@ in
     compact_folders = true
     diff_watch_interval_ms = 1000
     single_file_view = true
+    advance_on_reviewed = true
 
     comment_types = [
       { id = "none" }, # "none" first makes untyped comments the default
