@@ -20,7 +20,11 @@
         ../../modules/home/desktop.nix
       ];
 
-      services.ollama.enable = true;
+      services.ollama = {
+        enable = true;
+        # We only use one model at a time, so give it all the memory for context.
+        environmentVariables.OLLAMA_MAX_LOADED_MODELS = "1";
+      };
 
       programs.git.settings.user.email = "josh.eppinette@realtruck.com";
     };
