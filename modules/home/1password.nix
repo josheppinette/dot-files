@@ -4,14 +4,14 @@
 # needs system permissions for browser integration and the CLI.
 {
   programs.ssh.settings."*".IdentityAgent =
-    if pkgs.stdenv.isDarwin then
+    if pkgs.stdenv.hostPlatform.isDarwin then
       ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"''
     else
       "~/.1password/agent.sock";
 
   # Start 1Password minimized to the tray so its SSH agent is available. On
   # macOS, its own "Start at login" setting works.
-  xdg.autostart = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.autostart = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     entries = [
       "${

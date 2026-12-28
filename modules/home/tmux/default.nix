@@ -69,7 +69,7 @@ in
   home.packages = [
     pkgs.gitmux
     workmux
-    (if pkgs.stdenv.isDarwin then pkgs.reattach-to-user-namespace else pkgs.xclip)
+    (if pkgs.stdenv.hostPlatform.isDarwin then pkgs.reattach-to-user-namespace else pkgs.xclip)
   ];
 
   programs.zsh.shellAliases.wm = "workmux";

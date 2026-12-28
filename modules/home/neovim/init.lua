@@ -71,11 +71,15 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- Reload files changed on disk
-vim.uv.new_timer():start(1000, 1000, vim.schedule_wrap(function()
-	if vim.fn.getcmdwintype() == "" and vim.fn.mode() ~= "c" then
-		vim.cmd("silent! checktime")
-	end
-end))
+vim.uv.new_timer():start(
+	1000,
+	1000,
+	vim.schedule_wrap(function()
+		if vim.fn.getcmdwintype() == "" and vim.fn.mode() ~= "c" then
+			vim.cmd("silent! checktime")
+		end
+	end)
+)
 
 -- [[ Filetype Overrides ]]
 

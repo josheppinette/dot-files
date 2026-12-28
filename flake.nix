@@ -2,12 +2,12 @@
   inputs = {
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
 
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     nixos-hardware.url = "github:nixos/nixos-hardware";
@@ -45,7 +45,8 @@
           overlays = [
             (_: prev: {
               llm-agents = llm-agents.packages.${system};
-              ollama = if prev.stdenv.isDarwin then prev.callPackage ./pkgs/ollama.nix { } else prev.ollama;
+              ollama =
+                if prev.stdenv.hostPlatform.isDarwin then prev.callPackage ./pkgs/ollama.nix { } else prev.ollama;
               vimPlugins = prev.vimPlugins // {
                 vim-rec = prev.vimUtils.buildVimPlugin {
                   pname = "vim-rec";

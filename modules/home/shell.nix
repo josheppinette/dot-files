@@ -58,7 +58,7 @@
           remote=''${1:-origin}
           url=$(git config remote.$remote.url | sed "s/git@\(.*\):\(.*\).git/https:\/\/\1\/\2/")
           echo "git: opening $remote $url"
-          ${if pkgs.stdenv.isDarwin then "open" else "xdg-open"} $url
+          ${if pkgs.stdenv.hostPlatform.isDarwin then "open" else "xdg-open"} $url
       ); }
 
       if [ -z "$TMUX" ] && [ "$TERM" = "xterm-kitty" ]; then

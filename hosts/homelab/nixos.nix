@@ -43,6 +43,8 @@
 
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.extraPools = [ "tank" ];
+  # Root isn't on ZFS, so this only silences a warning.
+  boot.zfs.forceImportRoot = false;
   # ZFS refuses to import a pool last used by a different host ID.
   networking.hostId = "553618c1";
   services.zfs.autoScrub.enable = true;
@@ -166,5 +168,5 @@
     users.josh.imports = [ ../../modules/home/base.nix ];
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

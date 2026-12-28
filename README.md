@@ -361,7 +361,7 @@ $ pre-commit install
 - `hosts/<hostname>/`: machine-specific configuration
 - `modules/home/`: Home Manager configuration, one file per topic. Every machine imports `base.nix`, machines with a desktop also import `desktop.nix`, and anything else is imported by topic.
 
-Handle macOS and Linux differences inline with `pkgs.stdenv.isDarwin`. Avoid custom options and frameworks like flake-parts until more machines need them.
+Handle macOS and Linux differences inline with `pkgs.stdenv.hostPlatform.isDarwin`. Avoid custom options and frameworks like flake-parts until more machines need them.
 
 **Updating**
 

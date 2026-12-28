@@ -14,7 +14,7 @@ in
     enable = true;
 
     # Home Manager wraps `package`, breaking the macOS signature 1Password needs; install it below.
-    package = if pkgs.stdenv.isDarwin then null else pkgs.firefox;
+    package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.firefox;
 
     policies = {
       # Updated with the flake, like every other package.
@@ -32,5 +32,5 @@ in
     };
   };
 
-  home.packages = lib.optional pkgs.stdenv.isDarwin pkgs.firefox-bin-unwrapped;
+  home.packages = lib.optional pkgs.stdenv.hostPlatform.isDarwin pkgs.firefox-bin-unwrapped;
 }

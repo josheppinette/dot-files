@@ -121,17 +121,15 @@
         ./plasma.nix
       ];
 
-      programs.borgmatic.backups.home.location = {
+      programs.borgmatic.backups.home.settings = {
         repositories = lib.mkAfter [
           {
             path = "ssh://ntnmizx2@ntnmizx2.repo.borgbase.com/./repo";
             label = "remote";
           }
         ];
-        extraConfig = {
-          # The 1Password agent doesn't work while it's locked, so use a separate key.
-          ssh_command = "ssh -i ~/.ssh/borg -o IdentitiesOnly=yes -o IdentityAgent=none";
-        };
+        # The 1Password agent doesn't work while it's locked, so use a separate key.
+        ssh_command = "ssh -i ~/.ssh/borg -o IdentitiesOnly=yes -o IdentityAgent=none";
       };
 
       home.sessionVariables.OLLAMA_HOST = "homelab:11434";
@@ -153,5 +151,5 @@
     };
   };
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
