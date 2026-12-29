@@ -59,6 +59,8 @@
     qrca
     qtvirtualkeyboard
   ];
+  # Plasma enables KDE PIM (Akonadi, KMail, Kontact, Merkuro) by default.
+  programs.kde-pim.enable = false;
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
