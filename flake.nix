@@ -22,6 +22,9 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    xremap.url = "github:xremap/nix-flake";
+    xremap.inputs.nixpkgs.follows = "nixpkgs";
+
     vim-rec.url = "github:zaid/vim-rec";
     vim-rec.flake = false;
   };

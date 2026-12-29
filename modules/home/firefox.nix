@@ -25,6 +25,12 @@ in
       # Passwords live in 1Password.
       OfferToSaveLogins = false;
 
+      # Don't show the menu bar when Alt is tapped.
+      Preferences."ui.key.menuAccessKeyFocuses" = {
+        Value = false;
+        Status = "default";
+      };
+
       ExtensionSettings = lib.mapAttrs (_: slug: {
         install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
         installation_mode = "normal_installed";

@@ -26,6 +26,17 @@
         environmentVariables.OLLAMA_MAX_LOADED_MODELS = "1";
       };
 
+      # Readline keys missing from Mac text fields; apps read it at launch.
+      home.file."Library/KeyBindings/DefaultKeyBinding.dict".text = ''
+        {
+          "^w" = "deleteWordBackward:";
+          "^u" = "deleteToBeginningOfLine:";
+          "~b" = "moveWordBackward:";
+          "~f" = "moveWordForward:";
+          "~d" = "deleteWordForward:";
+        }
+      '';
+
       programs.git.settings.user.email = "josh.eppinette@realtruck.com";
     };
   };

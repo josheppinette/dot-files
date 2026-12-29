@@ -8,6 +8,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./keyboard.nix
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad-t480
   ];
 
